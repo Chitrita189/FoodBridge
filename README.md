@@ -65,7 +65,25 @@ FoodBridge/
    CREATE DATABASE foodbridge;
    ```
 
-3. Open `src/main/resources/application.properties` and update the database URL, username and password for your local MySQL setup.
+3. Set the database and admin credentials as environment variables before starting the application.
+
+   **Windows PowerShell:**
+
+   ```powershell
+   $env:DB_USERNAME="root"
+   $env:DB_PASSWORD="your-mysql-password"
+   $env:FOODBRIDGE_ADMIN_PASSWORD="choose-a-strong-admin-password"
+   ```
+
+   **macOS / Linux:**
+
+   ```bash
+   export DB_USERNAME="root"
+   export DB_PASSWORD="your-mysql-password"
+   export FOODBRIDGE_ADMIN_PASSWORD="choose-a-strong-admin-password"
+   ```
+
+   You can also set `DB_URL` if your MySQL database uses a different host or port. The admin email defaults to `admin@foodbridge.local`; set `FOODBRIDGE_ADMIN_EMAIL` to change it.
 
 4. Run the application:
 
@@ -91,11 +109,19 @@ The repository also contains `app.py`, a separate Streamlit dashboard. It curren
 
 Run the available Java tests with:
 
+**Windows:**
+
+```powershell
+.\\mvnw.cmd test
+```
+
+**macOS / Linux:**
+
 ```bash
 ./mvnw test
 ```
 
-The current test class contains a basic Spring application context-load test. Additional tests for registration, login, donation creation, role permissions and donation status changes would improve coverage.
+The current test class checks whether the Spring application context loads. Additional tests for registration, login, donation creation, role permissions and donation status changes would improve coverage.
 
 ## Project Background
 
