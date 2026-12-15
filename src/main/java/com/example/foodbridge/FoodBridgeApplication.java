@@ -12,14 +12,27 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 @SpringBootApplication
 public class FoodBridgeApplication {
-    public static void main(String[] args) { SpringApplication.run(FoodBridgeApplication.class, args); }
+    public static void main(String[] args) {
+        SpringApplication.run(FoodBridgeApplication.class, args);
+    }
 
-    @Bean BCryptPasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
+    @Bean
+    BCryptPasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 
-    @Bean CommandLineRunner seedAdmin(UserRepository users, BCryptPasswordEncoder encoder,
-        @Value("${FOODBRIDGE_ADMIN_EMAIL:admin@foodbridge.local}") String email,
-        @Value("${FOODBRIDGE_ADMIN_PASSWORD:ChangeMe123!}") String password) {
+    @Bean
+    CommandLineRunner seedAdmin(
+            UserRepository users,
+            BCryptPasswordEncoder encoder,
+            @Value("${FOODBRIDGE_ADMIN_EMAIL:admin@foodbridge.local}") String email,
+            @Value("${FOODBRIDGE_ADMIN_PASSWORD:}") String password) {
         return args -> {
+            if (password.isBlank()) {
+                throw new IllegalStateException(
+                        "Set FOODBRIDGE_ADMIN_PASSWORD before starting FoodBridge.");
+            }
+
             if (users.findByEmailIgnoreCase(email).isEmpty()) {
                 AppUser admin = new AppUser();
                 admin.setOrganizationName("FoodBridge Admin");
