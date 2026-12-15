@@ -12,11 +12,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-                .csrf(csrf -> csrf.disable()) // Disable CSRF so POST requests from login/register pass through
-                .authorizeHttpRequests(auth -> auth
-                        .anyRequest().permitAll() // Permit everything so your custom controller handles the logic
-                );
+        http.authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
         return http.build();
     }
 }
